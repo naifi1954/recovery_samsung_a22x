@@ -41,18 +41,16 @@ if [ "$1" = "$FDEVICE" -o "$FOX_BUILD_DEVICE" = "$FDEVICE" ]; then
 	# Maintainer / version
 	export OF_MAINTAINER="rufnxprjkt"
 	export FOX_BUILD_TYPE="unofficial"
-  export FOX_VARIANT="A12+_OneUI"
-  export FOX_MAINTAINER_PATCH_VERSION=$(date +"%Y%m%d")
+    export FOX_VARIANT="A12+_OneUI"
+    export FOX_MAINTAINER_PATCH_VERSION=$(date +"%Y%m%d")
 
 	# Device info
-	export FOX_ARCH=arm64
 	export OF_DYNAMIC_FULL_SIZE=7239368704
 	export FOX_DYNAMIC_SAMSUNG_FIX=1
 	export OF_ENABLE_LPTOOLS=1
-  export OF_DEFAULT_KEYMASTER_VERSION=4.1
 
 	# Display
-	export OF_SCREEN_H=1600
+	export OF_SCREEN_H=2400
 
 	# AVB
 	export OF_PATCH_AVB20=1
