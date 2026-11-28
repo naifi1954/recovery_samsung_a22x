@@ -41,8 +41,8 @@ if [ "$1" = "$FDEVICE" -o "$FOX_BUILD_DEVICE" = "$FDEVICE" ]; then
 	# Maintainer / version
 	export OF_MAINTAINER="rufnxprjkt"
 	export FOX_BUILD_TYPE="unofficial"
-    export FOX_VARIANT="A12+_OneUI"
-    export FOX_MAINTAINER_PATCH_VERSION=$(date +"%Y%m%d")
+        export FOX_VARIANT="A12+_OneUI"
+        export FOX_MAINTAINER_PATCH_VERSION=$(date +"%Y%m%d")
 
 	# Device info
 	export OF_DYNAMIC_FULL_SIZE=7239368704
@@ -50,7 +50,10 @@ if [ "$1" = "$FDEVICE" -o "$FOX_BUILD_DEVICE" = "$FDEVICE" ]; then
 	export OF_ENABLE_LPTOOLS=1
 
 	# Display
+        export OF_STATUS_H=65
 	export OF_SCREEN_H=2400
+	export OF_STATUS_INDENT_LEFT=55
+	export OF_STATUS_INDENT_RIGHT=55
 
 	# AVB
 	export OF_PATCH_AVB20=1
@@ -60,6 +63,7 @@ if [ "$1" = "$FDEVICE" -o "$FOX_BUILD_DEVICE" = "$FDEVICE" ]; then
 
 	# Misc behavior
 	export FOX_DELETE_AROMAFM=1
+        export OF_LOOP_DEVICE_ERRORS_TO_LOG=1
 	export FOX_RESET_SETTINGS=1
 	export OF_NO_SPLASH_CHANGE=1
 	export OF_QUICK_BACKUP_LIST="/boot;/data;"
