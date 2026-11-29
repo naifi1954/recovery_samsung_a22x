@@ -36,37 +36,48 @@ fi
 if [ "$1" = "$FDEVICE" -o "$FOX_BUILD_DEVICE" = "$FDEVICE" ]; then
 	# Initial exports
 	export ALLOW_MISSING_DEPENDENCIES=true
+	export FOX_ALLOW_EARLY_SETTINGS_LOAD=1
 	export LC_ALL="C"
 
 	# Maintainer / version
 	export OF_MAINTAINER="rufnxprjkt"
 	export FOX_BUILD_TYPE="unofficial"
-        export FOX_VARIANT="A12+_OneUI"
-        export FOX_MAINTAINER_PATCH_VERSION=$(date +"%Y%m%d")
+	export FOX_VANILLA_BUILD=1
+    export FOX_VARIANT="A12+_OneUI"
+    export FOX_MAINTAINER_PATCH_VERSION=$(date +"%Y%m%d")
 
 	# Device info
 	export OF_DYNAMIC_FULL_SIZE=7239368704
 	export FOX_DYNAMIC_SAMSUNG_FIX=1
 	export OF_ENABLE_LPTOOLS=1
 
+	# Prebuilt - Kernel
+	export OF_FORCE_PREBUILT_KERNEL=1
+
+	# FBE
+	export OF_SKIP_FBE_DECRYPTION=1
+
 	# Display
-        export OF_STATUS_H=65
+    export OF_STATUS_H=65
 	export OF_SCREEN_H=2400
 	export OF_STATUS_INDENT_LEFT=55
 	export OF_STATUS_INDENT_RIGHT=55
+	export OF_HIDE_NOTCH=1
+	export OF_USE_GREEN_LED=0
 
 	# AVB
 	export OF_PATCH_AVB20=1
 	export OF_USE_MAGISKBOOT=1
 	export OF_USE_MAGISKBOOT_FOR_ALL_PATCHES=1
-	export OF_NO_RELOAD_AFTER_DECRYPTION=1
 
 	# Misc behavior
 	export FOX_DELETE_AROMAFM=1
-        export OF_LOOP_DEVICE_ERRORS_TO_LOG=1
+    export OF_LOOP_DEVICE_ERRORS_TO_LOG=1
 	export FOX_RESET_SETTINGS=1
 	export OF_NO_SPLASH_CHANGE=1
+	export FOX_NO_SAMSUNG_SPECIAL=1
 	export OF_QUICK_BACKUP_LIST="/boot;/data;"
+	export FOX_MISCELLANEOUS_ROOT_DIRECTORY=/external_sd
 
 	# Extra tools
 	export FOX_USE_BASH_SHELL=1
@@ -84,6 +95,4 @@ if [ "$1" = "$FDEVICE" -o "$FOX_BUILD_DEVICE" = "$FDEVICE" ]; then
 		export | grep "TW_" >> $FOX_BUILD_LOG_FILE
 		export | grep "TARGET_" >> $FOX_BUILD_LOG_FILE
 	fi
-
-	add_lunch_combo twrp_"$FDEVICE"-eng
 fi
